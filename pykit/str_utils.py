@@ -14,3 +14,13 @@ def truncate(text: str, max_len: int, suffix: str = "...") -> str:
     if max_len <= len(suffix):
         return suffix[:max_len]
     return text[: max_len - len(suffix)] + suffix
+def to_snake_case(name: str) -> str:
+    s1 = re.sub(r"(.)([A-Z][a-z]+)", r"\1_\2", name)
+    return re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", s1).replace("-", "_").lower()
+
+
+def to_camel_case(name: str) -> str:
+    parts = [p for p in re.split(r"[_\-\s]+", name) if p]
+    if not parts:
+        return ""
+    return parts[0].lower() + "".join(p.capitalize() for p in parts[1:])
