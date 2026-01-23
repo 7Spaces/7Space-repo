@@ -12,3 +12,11 @@ def test_truncate():
     assert truncate("hi", 10) == "hi"
     with pytest.raises(ValueError):
         truncate("abc", -1)
+from pykit.str_utils import to_snake_case, to_camel_case
+
+
+def test_case_conversions():
+    assert to_snake_case("HTTPServerError") == "http_server_error"
+    assert to_snake_case("userId") == "user_id"
+    assert to_camel_case("user_profile_id") == "userProfileId"
+    assert to_camel_case("") == ""
