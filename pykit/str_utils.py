@@ -2,7 +2,7 @@ import re
 
 
 def slugify(text: str, sep: str = "-") -> str:
-    cleaned = re.sub(r"[^a-zA-Z0-9\s-]", "", text).strip().lower()
+    cleaned = re.sub(r"[^a-zA-Z0-9\s-]", "", text.replace("\u00a0", " ")).strip().lower()
     return re.sub(r"[\s-]+", sep, cleaned)
 
 
