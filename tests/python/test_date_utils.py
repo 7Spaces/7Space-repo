@@ -13,3 +13,10 @@ def test_offset_conversion():
     tz8 = timezone(timedelta(hours=8))
     dt = datetime(2026, 3, 15, 20, 0, 0, tzinfo=tz8)
     assert to_iso_utc(dt) == "2026-03-15T12:00:00Z"
+from pykit.date_utils import format_duration
+
+
+def test_format_duration():
+    assert format_duration(0) == "0s"
+    assert format_duration(65) == "1m 5s"
+    assert format_duration(3661) == "1h 1m 1s"
