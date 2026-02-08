@@ -11,6 +11,7 @@ def retry(
     delay: float = 0.1,
     backoff: float = 2.0,
     exceptions: Tuple[Type[BaseException], ...] = (Exception,),
+    jitter: float = 0.0,
 ) -> Callable[[Callable[..., T]], Callable[..., T]]:
     if max_attempts < 1:
         raise ValueError("max_attempts must be >= 1")
