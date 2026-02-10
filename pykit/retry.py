@@ -28,7 +28,8 @@ def retry(
                     last_err = exc
                     if attempt == max_attempts:
                         raise
-                    time.sleep(wait)
+                    extra = random.uniform(0, jitter * wait) if jitter > 0 else 0.0
+                    time.sleep(wait + extra)
                     wait *= backoff
             assert last_err is not None
             raise last_err
