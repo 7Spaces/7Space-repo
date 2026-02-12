@@ -34,3 +34,12 @@ class TTLCache(Generic[K, V]):
 
     def clear(self) -> None:
         self._store.clear()
+    def __len__(self) -> int:
+        now = time.monotonic()
+        expired = [k for k, (_, exp) in self._store.items() if now >= exp]
+        for k in expired:
+            del self._store[k]
+        return len(self._store)
+
+    def __contains__(self, key: K) -> bool:
+        return self.get(key) is not None
