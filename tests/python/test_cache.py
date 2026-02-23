@@ -23,3 +23,8 @@ def test_ttl_expiration():
     c.set("k", 42)
     time.sleep(0.03)
     assert c.get("k") is None
+def test_ttl_cache_len():
+    c: TTLCache[str, str] = TTLCache(max_size=5, ttl_seconds=1.0)
+    c.set("x", "y")
+    assert "x" in c
+    assert len(c) == 1
