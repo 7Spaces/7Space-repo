@@ -25,3 +25,18 @@ def read_json(path: str | Path) -> Any:
 
 def write_json(path: str | Path, data: Any, indent: int = 2) -> None:
     atomic_write(path, json.dumps(data, indent=indent, ensure_ascii=False) + "\n")
+import hashlib
+
+
+def ensure_dir(path: str | Path) -> Path:
+    p = Path(path)
+    p.mkdir(parents=True, exist_ok=True)
+    return p
+
+
+def file_sha256(path: str | Path, chunk_size: int = 65536) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        while chunk := f.read(chunk_size):
+            h.update(chunk)
+    return h.hexdigest()
