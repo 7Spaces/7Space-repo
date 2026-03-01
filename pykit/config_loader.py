@@ -1,0 +1,25 @@
+import json
+import os
+from pathlib import Path
+from typing import Any
+
+
+def load_env_file(path: str | Path) -> dict[str, str]:
+    result: dict[str, str] = {}
+    p = Path(path)
+    if not p.exists():
+        return result
+    for raw_line in p.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        result[k.strip()] = v.strip().strip('"').strip("'")
+    return result
+
+
+def get_env_bool(key: str, default: bool = False) -> bool:
+    val = os.getenv(key)
+    if val is None:
+        return default
+    return val.strip().lower() in {"1", "true", "yes", "on"}
