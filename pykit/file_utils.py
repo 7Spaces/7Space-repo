@@ -10,7 +10,7 @@ def atomic_write(path: str | Path, content: str, encoding: str = "utf-8") -> Non
     target.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp_path = tempfile.mkstemp(dir=target.parent, prefix=".tmp_")
     try:
-        with os.fdopen(fd, "w", encoding=encoding) as f:
+        with os.fdopen(fd, "w", encoding=encoding, newline="") as f:
             f.write(content)
         os.replace(tmp_path, target)
     except Exception:
