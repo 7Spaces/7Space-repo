@@ -28,3 +28,11 @@ def get_env_int(key: str, default: int) -> int:
     if val is None or not val.strip():
         return default
     return int(val.strip())
+def deep_merge(base: dict[str, Any], override: dict[str, Any]) -> dict[str, Any]:
+    merged = dict(base)
+    for k, v in override.items():
+        if isinstance(v, dict) and isinstance(merged.get(k), dict):
+            merged[k] = deep_merge(merged[k], v)
+        else:
+            merged[k] = v
+    return merged
