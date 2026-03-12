@@ -22,3 +22,7 @@ class TokenBucket:
             self._tokens -= tokens
             return True
         return False
+    @property
+    def available_tokens(self) -> float:
+        self._refill()
+        return self._tokens
