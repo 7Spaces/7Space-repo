@@ -1,0 +1,11 @@
+import re
+
+EMAIL_RE = re.compile(r"^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$")
+
+
+def is_valid_email(value: str) -> bool:
+    return bool(EMAIL_RE.match(value.strip()))
+
+
+def is_valid_port(port: int) -> bool:
+    return isinstance(port, int) and not isinstance(port, bool) and 1 <= port <= 65535
