@@ -10,6 +10,7 @@ class TokenBucket:
         self.capacity = capacity
         self._tokens = capacity
         self._last = time.monotonic()
+        self._lock = threading.Lock()
 
     def _refill(self) -> None:
         now = time.monotonic()
