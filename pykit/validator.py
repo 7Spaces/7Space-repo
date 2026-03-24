@@ -9,3 +9,8 @@ def is_valid_email(value: str) -> bool:
 
 def is_valid_port(port: int) -> bool:
     return isinstance(port, int) and not isinstance(port, bool) and 1 <= port <= 65535
+def require_non_empty(value: str, field: str = "value") -> str:
+    stripped = value.strip()
+    if not stripped:
+        raise ValueError(f"{field} cannot be empty")
+    return stripped
