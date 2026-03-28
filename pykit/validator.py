@@ -14,3 +14,12 @@ def require_non_empty(value: str, field: str = "value") -> str:
     if not stripped:
         raise ValueError(f"{field} cannot be empty")
     return stripped
+import ipaddress
+
+
+def is_valid_ipv4(addr: str) -> bool:
+    try:
+        ipaddress.IPv4Address(addr.strip())
+        return True
+    except ValueError:
+        return False
