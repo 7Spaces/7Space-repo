@@ -7,7 +7,8 @@ class EventBus:
         self._handlers: dict[str, list[Callable[[Any], None]]] = defaultdict(list)
 
     def subscribe(self, event: str, handler: Callable[[Any], None]) -> None:
-        self._handlers[event].append(handler)
+        if handler not in self._handlers[event]:
+            self._handlers[event].append(handler)
 
     def publish(self, event: str, payload: Any = None) -> int:
         handlers = list(self._handlers.get(event, ()))
