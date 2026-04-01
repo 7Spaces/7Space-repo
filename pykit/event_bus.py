@@ -14,3 +14,9 @@ class EventBus:
         for h in handlers:
             h(payload)
         return len(handlers)
+    def unsubscribe(self, event: str, handler: Callable[[Any], None]) -> bool:
+        handlers = self._handlers.get(event)
+        if not handlers or handler not in handlers:
+            return False
+        handlers.remove(handler)
+        return True
