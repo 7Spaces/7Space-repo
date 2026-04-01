@@ -8,3 +8,11 @@ def test_event_bus_pub_sub():
     count = bus.publish("user.created", {"id": 1})
     assert count == 1
     assert received == [{"id": 1}]
+def test_event_bus_unsubscribe():
+    bus = EventBus()
+    calls = []
+    fn = lambda x: calls.append(x)
+    bus.subscribe("ping", fn)
+    assert bus.unsubscribe("ping", fn) is True
+    assert bus.publish("ping", 1) == 0
+    assert calls == []
