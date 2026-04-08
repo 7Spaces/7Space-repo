@@ -19,3 +19,8 @@ class MetricsRegistry:
             yield
         finally:
             self.timings[name].append(time.perf_counter() - t0)
+    def timing_avg_ms(self, name: str) -> float:
+        samples = self.timings.get(name, [])
+        if not samples:
+            return 0.0
+        return (sum(samples) / len(samples)) * 1000.0
