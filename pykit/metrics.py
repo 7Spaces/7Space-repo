@@ -24,3 +24,6 @@ class MetricsRegistry:
         if not samples:
             return 0.0
         return (sum(samples) / len(samples)) * 1000.0
+    def reset(self) -> None:
+        self.counters.clear()
+        self.timings.clear()
