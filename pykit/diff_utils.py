@@ -14,6 +14,8 @@ import difflib
 
 
 def text_diff(a: str, b: str, fromfile: str = "a", tofile: str = "b") -> str:
+    if a == b:
+        return ""
     lines = difflib.unified_diff(
         a.splitlines(keepends=True),
         b.splitlines(keepends=True),
