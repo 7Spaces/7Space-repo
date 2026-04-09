@@ -10,3 +10,14 @@ def diff_dicts(old: dict[str, Any], new: dict[str, Any]) -> dict[str, Any]:
         if k in new and old[k] != new[k]
     }
     return {"added": added, "removed": removed, "changed": changed}
+import difflib
+
+
+def text_diff(a: str, b: str, fromfile: str = "a", tofile: str = "b") -> str:
+    lines = difflib.unified_diff(
+        a.splitlines(keepends=True),
+        b.splitlines(keepends=True),
+        fromfile=fromfile,
+        tofile=tofile,
+    )
+    return "".join(lines)
