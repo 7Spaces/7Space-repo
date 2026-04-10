@@ -6,3 +6,8 @@ def format_progress(current: int, total: int, width: int = 30) -> str:
     bar = "#" * filled + "-" * (width - filled)
     pct = int(ratio * 100)
     return f"[{bar}] {pct:3d}% ({current}/{total})"
+SPINNER_FRAMES = ("|", "/", "-", "\\")
+
+
+def spinner_frame(step: int) -> str:
+    return SPINNER_FRAMES[step % len(SPINNER_FRAMES)]
