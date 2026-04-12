@@ -6,3 +6,6 @@ def test_validate_required_fields():
     assert validate_required_fields({"name": "Jio", "age": 25}, schema) == []
     errs = validate_required_fields({"name": "Jio"}, schema)
     assert errs == ["missing field: age"]
+def test_bool_not_int():
+    errs = validate_required_fields({"age": True}, {"age": int})
+    assert len(errs) == 1
