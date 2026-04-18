@@ -30,4 +30,16 @@ export class Logger {
     };
     return JSON.stringify(entry);
   }
+
+  info(msg: string, meta?: Record<string, unknown>): void {
+    if (this.shouldLog("info")) console.log(this.format("info", msg, meta));
+  }
+
+  warn(msg: string, meta?: Record<string, unknown>): void {
+    if (this.shouldLog("warn")) console.warn(this.format("warn", msg, meta));
+  }
+
+  error(msg: string, meta?: Record<string, unknown>): void {
+    if (this.shouldLog("error")) console.error(this.format("error", msg, meta));
+  }
 }
