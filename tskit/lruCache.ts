@@ -25,6 +25,14 @@ export class LRUCache<K, V> {
     this.map.set(key, value);
   }
 
+  delete(key: K): boolean {
+    return this.map.delete(key);
+  }
+
+  clear(): void {
+    this.map.clear();
+  }
+
   get size(): number {
     return this.map.size;
   }
