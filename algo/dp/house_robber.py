@@ -1,0 +1,5 @@
+def rob(nums: list[int]) -> int:
+    prev2 = prev1 = 0
+    for n in nums:
+        prev2, prev1 = prev1, max(prev1, prev2 + n)
+    return prev1
