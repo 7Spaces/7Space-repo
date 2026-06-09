@@ -7,3 +7,5 @@
 ## Pitfalls
 - **Cache stampede**: use singleflight / mutex or jittered TTLs.
 - **Penetration**: cache empty/null markers with short TTL.
+## Eviction
+- `allkeys-lru` is a sensible default for pure cache instances.
