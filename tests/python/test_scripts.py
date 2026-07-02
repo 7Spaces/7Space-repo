@@ -18,3 +18,11 @@ def test_compare_env_files(tmp_path):
         "only_right": ["C"],
         "different": ["B"],
     }
+from scripts.json_fmt import format_json_file
+
+
+def test_format_json_file(tmp_path):
+    p = tmp_path / "raw.json"
+    p.write_text('{"b":1,"a":2}', encoding="utf-8")
+    out = format_json_file(p)
+    assert out.startswith('{\n  "a": 2,')
