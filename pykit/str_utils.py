@@ -24,3 +24,7 @@ def to_camel_case(name: str) -> str:
     if not parts:
         return ""
     return parts[0].lower() + "".join(p.capitalize() for p in parts[1:])
+def mask_secret(secret: str, visible: int = 4) -> str:
+    if len(secret) <= visible:
+        return "*" * len(secret)
+    return "*" * (len(secret) - visible) + secret[-visible:]
