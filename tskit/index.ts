@@ -5,3 +5,4 @@ export { SlidingWindowLimiter } from "./rateLimiter.ts";
 export { withRetry } from "./retry.ts";
 export { TypedEmitter } from "./eventEmitter.ts";
 export { TaskQueue } from "./taskQueue.ts";
+export { sleep, withTimeout } from "./time.ts";
