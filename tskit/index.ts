@@ -6,3 +6,4 @@ export { withRetry } from "./retry.ts";
 export { TypedEmitter } from "./eventEmitter.ts";
 export { TaskQueue } from "./taskQueue.ts";
 export { sleep, withTimeout } from "./time.ts";
+export { chunkArray, uniqueBy } from "./arrayUtils.ts";
