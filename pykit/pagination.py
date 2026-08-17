@@ -31,3 +31,7 @@ def paginate(seq: Sequence[T], page: int = 1, per_page: int = 20) -> Page[T]:
     start = (page - 1) * per_page
     end = start + per_page
     return Page(items=list(seq[start:end]), page=page, per_page=per_page, total=len(seq))
+def slice_by_offset(seq: Sequence[T], offset: int = 0, limit: int = 20) -> list[T]:
+    if offset < 0 or limit < 0:
+        raise ValueError("offset and limit must be non-negative")
+    return list(seq[offset : offset + limit])
