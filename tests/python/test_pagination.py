@@ -13,3 +13,8 @@ def test_paginate_basic():
 def test_paginate_invalid():
     with pytest.raises(ValueError):
         paginate([1, 2], page=0)
+from pykit.pagination import slice_by_offset
+
+
+def test_slice_by_offset():
+    assert slice_by_offset([10, 20, 30, 40], offset=1, limit=2) == [20, 30]
