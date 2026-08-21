@@ -12,3 +12,6 @@ def add_query_params(url: str, params: dict[str, str | int | float]) -> str:
 
 def strip_fragment(url: str) -> str:
     return urlunparse(urlparse(url)._replace(fragment=""))
+def is_http_url(url: str) -> bool:
+    parsed = urlparse(url.strip())
+    return parsed.scheme in {"http", "https"} and bool(parsed.netloc)
