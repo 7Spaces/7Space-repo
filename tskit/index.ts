@@ -7,3 +7,7 @@ export { TypedEmitter } from "./eventEmitter.ts";
 export { TaskQueue } from "./taskQueue.ts";
 export { sleep, withTimeout } from "./time.ts";
 export { chunkArray, uniqueBy } from "./arrayUtils.ts";
+export { debounce, throttle } from "./debounce.ts";
+export { deepEqual } from "./deepEqual.ts";
+export { isNonEmptyString, isPositiveInt, assertDefined } from "./validator.ts";
+export { parseCsvLine } from "./csv.ts";
