@@ -23,3 +23,6 @@ class Stopwatch:
         if self._start is not None:
             total += time.perf_counter() - self._start
         return total * 1000.0
+    def reset(self) -> None:
+        self._start = None
+        self._elapsed = 0.0
