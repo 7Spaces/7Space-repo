@@ -8,3 +8,8 @@ def test_stopwatch():
     elapsed = sw.stop()
     assert elapsed > 0.0
     assert sw.elapsed_ms > 0.0
+def test_stopwatch_reset():
+    sw = Stopwatch().start()
+    sw.stop()
+    sw.reset()
+    assert sw.elapsed_ms == 0.0
