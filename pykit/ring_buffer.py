@@ -22,3 +22,9 @@ class RingBuffer(Generic[T]):
 
     def __iter__(self) -> Iterator[T]:
         return iter(self._buf)
+    @property
+    def is_full(self) -> bool:
+        return len(self._buf) == self.capacity
+
+    def clear(self) -> None:
+        self._buf.clear()
