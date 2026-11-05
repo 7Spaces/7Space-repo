@@ -14,3 +14,6 @@ def batch_iter(iterable: Iterable[T], size: int) -> Iterator[list[T]]:
             batch = []
     if batch:
         yield batch
+def flatten(nested: Iterable[Iterable[T]]) -> Iterator[T]:
+    for sub in nested:
+        yield from sub
