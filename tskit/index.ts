@@ -11,3 +11,7 @@ export { debounce, throttle } from "./debounce.ts";
 export { deepEqual } from "./deepEqual.ts";
 export { isNonEmptyString, isPositiveInt, assertDefined } from "./validator.ts";
 export { parseCsvLine } from "./csv.ts";
+export { encodeQuery, decodeQuery } from "./queryString.ts";
+export { Semaphore } from "./semaphore.ts";
+export { ok, err, unwrapOr } from "./result.ts";
+export { pick, omit } from "./objectUtils.ts";
