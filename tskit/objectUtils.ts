@@ -14,3 +14,13 @@ export function omit<T extends object, K extends keyof T>(obj: T, keys: readonly
   }
   return out as Omit<T, K>;
 }
+export function mapValues<T extends Record<string, unknown>, R>(
+  obj: T,
+  fn: (val: T[keyof T], key: keyof T) => R
+): Record<keyof T, R> {
+  const out = {} as Record<keyof T, R>;
+  for (const k of Object.keys(obj) as Array<keyof T>) {
+    out[k] = fn(obj[k], k);
+  }
+  return out;
+}
