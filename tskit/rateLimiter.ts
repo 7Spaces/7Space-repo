@@ -4,6 +4,7 @@ export class SlidingWindowLimiter {
   private readonly hits = new Map<string, number[]>();
 
   constructor(maxRequests: number, windowMs: number) {
+    if (maxRequests <= 0 || windowMs <= 0) throw new Error("maxRequests and windowMs must be positive");
     this.maxRequests = maxRequests;
     this.windowMs = windowMs;
   }
