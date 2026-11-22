@@ -10,3 +10,6 @@ test("uniqueBy deduplicates by key", () => {
   const items = [{ id: 1, v: "a" }, { id: 1, v: "b" }, { id: 2, v: "c" }];
   assert.deepEqual(uniqueBy(items, (x) => x.id), [{ id: 1, v: "a" }, { id: 2, v: "c" }]);
 });
+test("chunkArray handles empty array", () => {
+  assert.deepEqual(chunkArray([], 3), []);
+});
