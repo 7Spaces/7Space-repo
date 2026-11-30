@@ -9,3 +9,5 @@
 - **Penetration**: cache empty/null markers with short TTL.
 ## Eviction
 - `allkeys-lru` is a sensible default for pure cache instances.
+## Invalidation
+- Prefer short TTLs + event-driven `DEL` over complex distributed cache-update schemes.
