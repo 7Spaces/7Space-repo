@@ -6,3 +6,5 @@
 ## Debugging
 - `docker stats` for quick CPU/memory checks.
 - `docker logs --tail 200 -f <container>` for live tailing.
+## Multi-arch Builds
+- Use `docker buildx build --platform linux/amd64,linux/arm64` when shipping images from Apple Silicon to x86 servers.
