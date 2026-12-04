@@ -7,3 +7,5 @@
 ## Commit Hygiene
 - Keep commits atomic and focused on a single concern.
 - Write imperative subject lines under 72 chars.
+## Stashing Safely
+- `git stash push -m "wip: parser"` keeps multiple stashes distinguishable.
