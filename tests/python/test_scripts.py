@@ -26,3 +26,10 @@ def test_format_json_file(tmp_path):
     p.write_text('{"b":1,"a":2}', encoding="utf-8")
     out = format_json_file(p)
     assert out.startswith('{\n  "a": 2,')
+from scripts.line_count import count_lines_by_ext
+
+
+def test_count_lines_by_ext(tmp_path):
+    (tmp_path / "a.py").write_text("x = 1\ny = 2\n", encoding="utf-8")
+    (tmp_path / "b.ts").write_text("export const x = 1;\n", encoding="utf-8")
+    assert count_lines_by_ext(tmp_path, {".py"}) == {".py": 2}
