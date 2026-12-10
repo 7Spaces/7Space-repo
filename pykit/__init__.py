@@ -6,4 +6,4 @@ from pykit.rate_limiter import TokenBucket
 from pykit.retry import retry
 
 __all__ = ["TTLCache", "EventBus", "TokenBucket", "retry"]
-__version__ = "0.2.0"
+__version__ = "0.3.0"
