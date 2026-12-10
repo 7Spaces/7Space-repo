@@ -16,3 +16,10 @@ Personal engineering toolkit, algorithm practice, and technical notes.
 pytest
 npm test
 ```
+## Scripts
+
+- `scripts/log_analyzer.py` — count log levels in service logs
+- `scripts/env_diff.py` — diff keys between two `.env` files
+- `scripts/port_check.py` — quick TCP port reachability check
+- `scripts/json_fmt.py` — sort keys and format JSON files
+- `scripts/line_count.py` — count lines of code by extension
