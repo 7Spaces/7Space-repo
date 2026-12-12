@@ -23,3 +23,7 @@ npm test
 - `scripts/port_check.py` — quick TCP port reachability check
 - `scripts/json_fmt.py` — sort keys and format JSON files
 - `scripts/line_count.py` — count lines of code by extension
+## Quick Commands
+
+- `pytest -q` — run Python unit tests
+- `npm test` — run TypeScript unit tests
