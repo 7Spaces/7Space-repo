@@ -27,3 +27,6 @@ npm test
 
 - `pytest -q` — run Python unit tests
 - `npm test` — run TypeScript unit tests
+## Notes
+
+Engineering notes live under `notes/`, covering Git, Python typing & asyncio, TypeScript generics, Redis caching, PostgreSQL indexing, rate limiting, and troubleshooting.
